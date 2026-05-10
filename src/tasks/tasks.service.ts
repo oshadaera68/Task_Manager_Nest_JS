@@ -1,14 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { TaskStatus } from './enums/task-status.enum';
+import { Task } from './task.interface';
 
 @Injectable()
 export class TasksService {
-  private tasks = [
+  private tasks: Task[] = [
     {
       id: 1,
       title: 'Learn NestJS',
-      completed: false,
+      status: TaskStatus.OPEN,
     },
   ];
 
@@ -16,7 +18,7 @@ export class TasksService {
     const newTask = {
       id: this.tasks.length + 1,
       title: createTaskDto.title,
-      completed: false,
+      status: TaskStatus.OPEN,
     };
 
     this.tasks.push(newTask);
@@ -24,8 +26,30 @@ export class TasksService {
     return newTask;
   }
 
-  findAll() {
-    return this.tasks;
+  // findAll(search?: string) {
+  //   if (!search) {
+  //     return this.tasks;
+  //   }
+
+  //   return this.tasks.filter((task) =>
+  //     task.title.toLowerCase().includes(search.toLowerCase()),
+  //   );
+  // }
+
+  findAll(search?: string, status?: TaskStatus) {
+    let filteredTasks = this.tasks;
+
+    if (search) {
+      filteredTasks = filteredTasks.filter((task) =>
+        task.title.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
+    if (status) {
+      filteredTasks = filteredTasks.filter((task) => task.status === status);
+    }
+
+    return filteredTasks;
   }
 
   findOne(id: number) {

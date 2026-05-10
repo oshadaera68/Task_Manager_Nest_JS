@@ -6,10 +6,12 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { TaskStatus } from './enums/task-status.enum';
 
 @Controller('tasks')
 export class TasksController {
@@ -20,9 +22,25 @@ export class TasksController {
     return this.tasksService.create(createTaskDto);
   }
 
+  // @Get()
+  // findAll(@Query('search') search?: string) {
+  //   return this.tasksService.findAll(search);
+  // }
+
+  // @Get()
+  // findAll(
+  //   @Query('search') search?: string,
+  //   @Query('completed') completed?: string,
+  // ) {
+  //   return this.tasksService.findAll(search, completed);
+  // }
+
   @Get()
-  findAll() {
-    return this.tasksService.findAll();
+  findAll(
+    @Query('search') search?: string,
+    @Query('status') status?: TaskStatus,
+  ) {
+    return this.tasksService.findAll(search, status);
   }
 
   @Get(':id')
